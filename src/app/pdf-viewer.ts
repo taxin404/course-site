@@ -40,6 +40,7 @@ type Note = Parameters<NgxExtendedPdfViewerService['addEditorAnnotation']>[0];
         [showBorders]="!narrow()"
         [showToolbar]="true"
         [showSidebarButton]="true"
+        [sidebarVisible]="!narrow()"
         [showFindButton]="true"
         [showPagingButtons]="true"
         [showZoomButtons]="true"
@@ -93,6 +94,8 @@ export class PdfViewer implements OnInit {
   protected readonly y = signal(8);
   // Phones and small tablets: a portrait page must fill the width, so page-fit (which fits the
   // whole page into the short viewport) is replaced by page-width and the page borders are dropped.
+  // The same breakpoint decides the thumbnail sidebar: it starts open on a wide screen (the
+  // toolbar button still closes it), and closed on a phone, where it would leave no room.
   private readonly narrowQuery = matchMedia('(max-width: 820px)');
   protected readonly narrow = signal(this.narrowQuery.matches);
   readonly key = input.required<string>();
